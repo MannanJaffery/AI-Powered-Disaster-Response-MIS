@@ -5,8 +5,12 @@ import pyodbc
 import hashlib
 from jose import jwt
 import time
+import os
+from dotenv import load_dotenv
 
-SECRET_KEY = "supersecretkey123"
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-me")
 ALGORITHM = "HS256"
 
 app = FastAPI(
@@ -25,11 +29,12 @@ app.add_middleware(
 )
 
 # DB CONNECTION
-DB_CONN_STR = (
+DB_CONN_STR = os.getenv(
+    "DB_CONN_STR",
     "DRIVER={ODBC Driver 17 for SQL Server};"
-    "SERVER=DESKTOP-SNI5HJG\\SQLEXPRESS;"
+    "SERVER=localhost\\SQLEXPRESS;"
     "DATABASE=DisasterMIS;"
-    "Trusted_Connection=yes;"
+    "Trusted_Connection=yes;",
 )
 
 def get_db_connection():
